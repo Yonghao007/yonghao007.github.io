@@ -2,16 +2,18 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { copy, localPath, type Locale } from "../locale";
 
 const navItems = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/education", label: "Education" },
-  { href: "/projects", label: "Projects" },
-  { href: "/experience", label: "Experience" },
+  { href: "/", en: "Home", zh: "首页" },
+  { href: "/about", en: "About", zh: "关于我" },
+  { href: "/education", en: "Education", zh: "教育背景" },
+  { href: "/projects", en: "Projects", zh: "项目" },
+  { href: "/experience", en: "Experience", zh: "工作经历" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ locale, path }: { locale: Locale; path: string }) {
+  const alternate = locale === "zh" ? "en" : "zh";
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -48,7 +50,7 @@ export default function Navbar() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex items-center justify-between py-4">
           <Link
-            href="/"
+            href={localPath(locale, "/")}
             className={`text-sm font-semibold uppercase tracking-[0.24em] transition-colors duration-300 ${
               scrolled ? "text-sky-700" : "text-cyan-300"
             }`}
@@ -56,25 +58,36 @@ export default function Navbar() {
             Yonghao Li
           </Link>
 
-          <nav className="hidden items-center gap-2 md:flex">
+          <nav aria-label={copy(locale, "Main navigation", "主导航")} className="ml-auto hidden items-center gap-1 md:flex">
             {navItems.map((item) => (
               <Link
                 key={item.href}
-                href={item.href}
-                className={`rounded-full px-4 py-2 text-sm transition duration-300 ${
+                href={localPath(locale, item.href)}
+                className={`rounded-full px-2.5 py-2 text-sm lg:px-4 transition duration-300 ${
                   scrolled
                     ? "text-slate-700 hover:bg-white/50 hover:text-sky-700"
                     : "text-slate-300 hover:bg-white/5 hover:text-cyan-300"
                 }`}
               >
-                {item.label}
+                {item[locale]}
               </Link>
             ))}
           </nav>
 
+          <a
+            href={localPath(alternate, path)}
+            hrefLang={alternate === "zh" ? "zh-CN" : "en"}
+            lang={alternate === "zh" ? "zh-CN" : "en"}
+            className={`ml-auto mr-3 shrink-0 rounded-full border px-3 py-2 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 md:ml-3 md:mr-0 ${scrolled
+              ? "border-sky-200 bg-white/50 text-sky-700 hover:bg-white"
+              : "border-white/20 bg-white/5 text-cyan-200 hover:bg-white/15"}`}
+          >
+            {alternate === "zh" ? "中文" : "English"}
+          </a>
+
           <button
             type="button"
-            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label={menuOpen ? copy(locale, "Close navigation menu", "关闭导航菜单") : copy(locale, "Open navigation menu", "打开导航菜单")}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
             className={`relative z-[110] inline-flex items-center justify-center rounded-full border px-3 py-2 transition md:hidden ${
@@ -110,6 +123,8 @@ export default function Navbar() {
         </div>
 
         <nav
+          aria-label={copy(locale, "Main navigation", "主导航")}
+          inert={!menuOpen}
           className={`relative z-[105] overflow-hidden border-t transition-all duration-300 md:hidden ${
             menuOpen
               ? "max-h-96 border-sky-100/20 py-4 opacity-100"
@@ -120,7 +135,7 @@ export default function Navbar() {
             {navItems.map((item) => (
               <Link
                 key={item.href}
-                href={item.href}
+                href={localPath(locale, item.href)}
                 onClick={() => setMenuOpen(false)}
                 className={`rounded-2xl px-4 py-3 text-sm transition duration-300 ${
                   scrolled
@@ -128,7 +143,7 @@ export default function Navbar() {
                     : "text-slate-200 hover:bg-white/5 hover:text-cyan-300"
                 }`}
               >
-                {item.label}
+                {item[locale]}
               </Link>
             ))}
           </div>
