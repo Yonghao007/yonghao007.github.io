@@ -1,7 +1,9 @@
-export default function Footer() {
+import { copy, type Locale } from "../locale";
+
+export default function Footer({ locale }: { locale: Locale }) {
   const links = [
     {
-      label: "Email",
+      label: copy(locale, "Email", "电子邮件"),
       href: "mailto:yonghaoli007@outlook.com",
       icon: (
         <svg
@@ -55,7 +57,7 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-[1.15fr_0.85fr] md:items-start">
           <div>
             <p className="font-serif text-3xl font-semibold tracking-tight text-sky-600">
-              Connect
+              {copy(locale, "Connect", "联系我")}
             </p>
             <h2 className="mt-2 font-serif text-2xl italic font-medium tracking-[0.08em] text-slate-700">
               Yonghao Li
@@ -83,7 +85,7 @@ export default function Footer() {
             <p className="font-medium text-slate-600">© 2026 Yonghao Li</p>
             <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/50 bg-white/75 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700 shadow-sm backdrop-blur">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              Open to Opportunities
+              {copy(locale, "Open to Opportunities", "欢迎联系工作机会")}
             </span>
           </div>
         </div>

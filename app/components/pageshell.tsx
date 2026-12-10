@@ -1,14 +1,17 @@
 import type { ReactNode } from "react";
 import Navbar from "./navbar";
 import Footer from "./footer";
+import type { Locale } from "../locale";
 
 export default function PageShell({
-  eyebrow,
+  locale,
+  path,
   title,
   intro,
   children,
 }: {
-  eyebrow: string;
+  locale: Locale;
+  path: string;
   title: string;
   intro?: string;
   children: ReactNode;
@@ -21,7 +24,7 @@ export default function PageShell({
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(14,165,233,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(14,165,233,0.08)_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(circle_at_center,black,transparent_85%)]" />
       </div>
 
-      <Navbar />
+      <Navbar locale={locale} path={path} />
 
       <section className="mx-auto max-w-6xl px-6 py-16 md:py-20">
         <h1 className="text-4xl font-bold tracking-tight text-sky-600 md:text-6xl">
@@ -36,7 +39,7 @@ export default function PageShell({
         <div className="mt-10">{children}</div>
       </section>
 
-      <Footer />
+      <Footer locale={locale} />
     </main>
   );
 }

@@ -1,50 +1,50 @@
 import Link from "next/link";
-import Navbar from "./components/navbar";
-import Footer from "./components/footer";
+import Navbar from "../components/navbar";
+import Footer from "../components/footer";
+import { copy, localPath, type Locale } from "../locale";
 
-const cards = [
-  {
-    href: "/about",
-    title: "About",
-    desc: "A little about me and how I approach my work.",
-    items: [
-      "Full-stack development, AI applications, and database systems",
-      "Open to software engineering roles, including work on AI applications",
-    ],
-  },
-  {
-    href: "/education",
-    title: "Education",
-    desc: "Computer science at Brown and Colorado School of Mines.",
-    items: [
-      "Brown University — M.S. in Computer Science, GPA 4.00",
-      "Colorado School of Mines — B.S. in Computer Science, GPA 3.88",
-    ],
-  },
-  {
-    href: "/projects",
-    title: "Projects",
-    desc: "From web interfaces to database internals.",
-    items: [
-      "Disk-oriented database with B+Tree indexes, transactions, and crash recovery",
-      "Web applications built with React, Python APIs, and MongoDB",
-    ],
-  },
-  {
-    href: "/experience",
-    title: "Experience",
-    desc: "AI evaluation and VR software development.",
-    items: [
-      "Handshake AI: reviewing text and image outputs against task-specific criteria",
-      "Fuzhou Amigo Software: building and testing Unity/C# applications on PICO Neo3",
-    ],
-  },
-];
-
-export default function HomePage() {
+export default function HomePage({ locale }: { locale: Locale }) {
+  const cards = [
+    {
+      href: "/about",
+      title: copy(locale, "About", "关于我"),
+      desc: copy(locale, "A little about me and how I approach my work.", "了解我的背景和做事方式。"),
+      items: [
+        copy(locale, "Full-stack development, AI applications, and database systems", "全栈开发、AI 应用与数据库系统"),
+        copy(locale, "Open to software engineering roles, including work on AI applications", "正在寻找软件工程机会，也关注 AI 应用开发"),
+      ],
+    },
+    {
+      href: "/education",
+      title: copy(locale, "Education", "教育背景"),
+      desc: copy(locale, "Computer science at Brown and Colorado School of Mines.", "在布朗大学和科罗拉多矿业大学学习计算机科学。"),
+      items: [
+        copy(locale, "Brown University — M.S. in Computer Science, GPA 4.00", "布朗大学｜计算机科学硕士，GPA 4.00"),
+        copy(locale, "Colorado School of Mines — B.S. in Computer Science, GPA 3.88", "科罗拉多矿业大学｜计算机科学学士，GPA 3.88"),
+      ],
+    },
+    {
+      href: "/projects",
+      title: copy(locale, "Projects", "项目"),
+      desc: copy(locale, "From web interfaces to database internals.", "从网页界面到数据库底层实现。"),
+      items: [
+        copy(locale, "Disk-oriented database with B+Tree indexes, transactions, and crash recovery", "面向磁盘的数据库：B+ 树索引、事务与崩溃恢复"),
+        copy(locale, "Web applications built with React, Python APIs, and MongoDB", "使用 React、Python API 和 MongoDB 构建的 Web 应用"),
+      ],
+    },
+    {
+      href: "/experience",
+      title: copy(locale, "Experience", "工作经历"),
+      desc: copy(locale, "AI evaluation and VR software development.", "AI 评估与 VR 软件开发。"),
+      items: [
+        copy(locale, "Handshake AI: reviewing text and image outputs against task-specific criteria", "Handshake AI：按任务标准评估文本与图像输出"),
+        copy(locale, "Fuzhou Amigo Software: building and testing Unity/C# applications on PICO Neo3", "Fuzhou Amigo Software：在 PICO Neo3 上开发并测试 Unity/C# 应用"),
+      ],
+    },
+  ];
   return (
     <main className="min-h-screen text-slate-900">
-      <Navbar />
+      <Navbar locale={locale} path="/" />
 
       <section className="mx-auto max-w-6xl px-6 pb-14 pt-20 lg:pt-28">
         <div>
@@ -54,17 +54,13 @@ export default function HomePage() {
 
           <div className="mt-6 grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
             <p className="max-w-3xl text-[1.05rem] leading-8 text-slate-600 md:text-xl">
-              I’m Yonghao, a software developer with a master’s in computer science
-              from Brown. I enjoy taking an idea far enough that someone can
-              actually use it, then working through the details that make it work
-              well. These days, I’m building with AI and looking for my next
-              software engineering role.
+              {copy(locale, "I’m Yonghao, a software developer with a master’s in computer science from Brown. I enjoy taking an idea far enough that someone can actually use it, then working through the details that make it work well. These days, I’m building with AI and looking for my next software engineering role.", "我是 Yonghao，毕业于布朗大学计算机科学硕士项目。我喜欢把想法做成别人能真正用起来的软件，再把细节打磨好。最近在做 AI 应用，也在寻找下一份软件工程工作。")}
             </p>
 
             <div className="flex flex-wrap gap-3 lg:justify-end">
               {[
                 {
-                  label: "Web Development",
+                  label: copy(locale, "Web Development", "Web 开发"),
                   icon: (
                     <svg
                       aria-hidden="true"
@@ -83,7 +79,7 @@ export default function HomePage() {
                   ),
                 },
                 {
-                  label: "AI Systems",
+                  label: copy(locale, "AI Systems", "AI 系统"),
                   icon: (
                     <svg
                       aria-hidden="true"
@@ -109,7 +105,7 @@ export default function HomePage() {
                   ),
                 },
                 {
-                  label: "Databases",
+                  label: copy(locale, "Databases", "数据库"),
                   icon: (
                     <svg
                       aria-hidden="true"
@@ -146,7 +142,7 @@ export default function HomePage() {
           {cards.map((card) => (
             <Link
               key={card.href}
-              href={card.href}
+              href={localPath(locale, card.href)}
               className="block border-b border-sky-100/80 py-8 transition-all duration-300 hover:bg-white/50 hover:px-4 hover:shadow-[0_10px_30px_rgba(125,211,252,0.18)]"
             >
               <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
@@ -173,7 +169,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Footer />
+      <Footer locale={locale} />
     </main>
   );
 }
