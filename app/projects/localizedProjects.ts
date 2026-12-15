@@ -7,20 +7,20 @@ const chinese: Record<string, ProjectCopy> = {
   "ai-topic-daily-brief-system": {
     title: "AI 主题新闻简报系统",
     tag: "Next.js · FastAPI · PostgreSQL",
-    desc: "按兴趣主题生成新闻简报的全栈项目，目前已实现后台主题管理。",
-    overview: "用户可以设置自己关心的主题。当前版本以 Next.js 和 FastAPI 搭建前后端，通过 PostgreSQL 保存主题；新闻检索、AI 简报生成与定时任务属于后续计划。",
+    desc: "我想做一个工具，把自己关心的新闻放到一份简报里。目前先做完了主题管理。",
+    overview: "我想先让用户选自己关心的主题，再把相关新闻整理成一份带原文链接的简报。现在 Next.js 首页已经能检查后端是否连通，主题也能通过 FastAPI 存到 PostgreSQL。找新闻、生成简报和定时发送还没做。",
     details: [
       "使用 FastAPI 实现主题的创建、列表、详情和删除接口。",
-      "使用 SQLAlchemy 和 Alembic 管理 PostgreSQL 数据模型与迁移，检查重复主题名称。",
-      "搭建 Next.js 首页以检查后端连接状态。下一步是加入新闻检索、按需生成简报及原文链接。",
+      "用 SQLAlchemy 和 Alembic 管理数据模型和迁移。像 AI 和 ai 这样的主题按重复处理。",
+      "下一步想先做手动生成简报，把每条新闻的原文链接一起放进去。",
     ],
     highlights: ["Next.js", "React", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "REST API"],
   },
   "concurrent-database-engine": {
     title: "数据库系统实现",
     tag: "存储 · 索引 · 事务 · 恢复",
-    desc: "实现面向磁盘的数据库组件，包括页式存储、索引、查询、事务和崩溃恢复。",
-    overview: "从数据库内部机制出发，实践持久化存储、索引、查询处理、并发控制和故障恢复。",
+    desc: "用 C++ 做了一个面向磁盘的数据库，写了存储、索引、事务和恢复模块。",
+    overview: "这个项目让我从数据库里面看一遍：数据怎么写到磁盘，查找时用什么索引，几个事务同时访问或者程序中途崩溃时该怎么处理。",
     details: [
       "实现页式存储、B+ 树及可扩展哈希索引，支持查找、插入、分裂和扫描。",
       "实现 SQL 查询处理、Grace 哈希连接，并加入布隆过滤器。",
@@ -32,8 +32,8 @@ const chinese: Record<string, ProjectCopy> = {
   "marketing-website-development": {
     title: "响应式营销网站",
     tag: "WordPress · CSS · JavaScript",
-    desc: "将提供的 UI 设计还原为支持手机、平板和桌面的 WordPress 宣传网站。",
-    overview: "把设计稿落地为可交付的 WordPress 宣传网站，重点处理响应式布局、跨浏览器兼容和品牌视觉一致性。",
+    desc: "根据设计稿做了一个 WordPress 宣传网站，手机和电脑上都能看。",
+    overview: "我先按照设计稿把页面搭出来，再看手机、平板和电脑上哪里需要调整。交互和版式细节用 CSS 和 JavaScript 处理。",
     details: [
       "根据 UI 设计稿实现响应式 WordPress 宣传页面。",
       "针对手机、平板和桌面优化布局，调整不同尺寸和浏览器下的表现。",
@@ -44,8 +44,8 @@ const chinese: Record<string, ProjectCopy> = {
   "depression-symptom-detection-reddit": {
     title: "Reddit 文本中的抑郁症状识别",
     tag: "自然语言处理 · 机器学习",
-    desc: "使用文本嵌入和随机森林复现症状识别流程并评估模型表现。",
-    overview: "探索不同文本表示如何帮助从 Reddit 用户内容中识别与抑郁症状相关的表达。",
+    desc: "用文本嵌入和随机森林，尝试找出 Reddit 帖子里与抑郁症状有关的表达。",
+    overview: "这个项目里，我把 Reddit 的文字转换成模型能用的输入，再看随机森林能分出哪些与抑郁症状有关的表达。",
     details: [
       "以文本嵌入为特征，复现症状识别流程。",
       "评估随机森林分类器，分析所提取文本表示的效果。",
@@ -56,8 +56,8 @@ const chinese: Record<string, ProjectCopy> = {
   "menu-collection-web-app": {
     title: "餐厅菜单收藏应用",
     tag: "React · Express.js · MongoDB",
-    desc: "使用 React Router、Express.js JSON API 和 MongoDB 构建全栈餐厅菜单应用。",
-    overview: "在响应式网页上浏览、发现并整理餐厅菜单。React 前端通过 Express.js 服务访问 MongoDB 中的餐厅和菜单数据。",
+    desc: "一个可以浏览和收藏餐厅菜单的网页。",
+    overview: "我用 React 做页面，用 Express.js 写接口，餐厅和菜单数据存在 MongoDB。做这个项目时，我把页面跳转、接口和数据库接到了一起。",
     details: [
       "用 React 和 React Router 实现多个餐厅页面与菜单视图之间的导航。",
       "开发 Express.js REST 风格的 JSON 接口，将前端操作和菜单数据连接起来。",
@@ -69,8 +69,8 @@ const chinese: Record<string, ProjectCopy> = {
   "ai-driven-task-management-system": {
     title: "AI 驱动的任务管理系统",
     tag: "Python · LangChain · Pinecone · GPT-3.5",
-    desc: "参与开发 Python AI 系统，支持客户问答、任务报告、文档摘要和基于上下文的检索。",
-    overview: "团队项目将自主智能体与文档检索结合起来，辅助自动化任务管理。我参与了前期调研、服务集成、文档摘要实现和可靠性测试。",
+    desc: "和团队一起做了一个 AI 任务管理工具。我主要做文档摘要、工具集成和测试。",
+    overview: "我们想让系统能根据已有文档回答问题、生成任务报告。我先参与了调研，后来负责实现文档摘要，也和队友一起把检索、模型和其他服务接起来，再测试它们能不能正常配合。",
     details: [
       "调研自主智能体、检索流程和任务自动化需求，协助定义系统功能。",
       "将 LangChain、Pinecone、MongoDB、Google API、BabyAGI 和 GPT-3.5 集成到同一工作流。",
@@ -82,8 +82,8 @@ const chinese: Record<string, ProjectCopy> = {
   "contour-sketch": {
     title: "轮廓线稿生成",
     tag: "计算机视觉 · cGAN",
-    desc: "研究条件生成对抗网络生成轮廓线的方法，并用后处理改善视觉一致性。",
-    overview: "探索如何用条件生成对抗网络，将输入图像转换成结构更一致的轮廓线稿。",
+    desc: "试着用条件生成对抗网络把图片变成轮廓线稿。",
+    overview: "我让模型学习原图和线稿之间的对应关系，再试着用后处理让生成的线稿看起来更一致。",
     details: [
       "将轮廓线生成建模为图像到图像的转换问题。",
       "使用条件 GAN 学习原始图像与轮廓线稿的对应关系。",
@@ -94,8 +94,8 @@ const chinese: Record<string, ProjectCopy> = {
   "dynamic-programming-timber-problem": {
     title: "木材选择问题的动态规划解法",
     tag: "Python · 算法",
-    desc: "用带路径回溯的动态规划算法，在交替选择约束下求解木材选择问题。",
-    overview: "将木材选择建模为带交替选择约束的优化问题，再通过回溯还原最优选择序列。",
+    desc: "用动态规划算出最优结果，然后找出具体该怎么选。",
+    overview: "这道题要求交替选择木材。我用 Python 写了动态规划，还加了回溯，把每一步怎么选也还原出来。",
     details: [
       "根据重叠子问题与最优子结构定义状态。",
       "使用 Python 实现动态规划，计算可达到的最优结果。",
@@ -106,8 +106,8 @@ const chinese: Record<string, ProjectCopy> = {
   "weather-station-for-home-use": {
     title: "家用气象监测站",
     tag: "Python · 树莓派 · 传感器",
-    desc: "使用树莓派读取湿度、光照和温度传感器，以评估植物生长环境。",
-    overview: "将环境传感器接入树莓派上的 Python 应用，监测植物的浇水需求、光照和温度是否合适。",
+    desc: "用树莓派和传感器看看植物要不要浇水、光照和温度合不合适。",
+    overview: "我把湿度、光照和温度传感器接到树莓派上，用 Python 读取数据，再根据读数判断植物周围的环境。",
     details: [
       "集成湿度、光敏电阻和温度传感器，采集实时环境输入。",
       "编写 Python 逻辑，根据读数判断是否需要浇水、光照和温度是否适宜。",
@@ -118,8 +118,8 @@ const chinese: Record<string, ProjectCopy> = {
   "clue-game": {
     title: "Clue 推理桌游",
     tag: "Java · AWT/Swing · JUnit",
-    desc: "用 Java 实现 Clue 桌游，包含 AWT/Swing 界面、贪心策略对手和 JUnit 测试。",
-    overview: "将 Clue 桌游实现为交互式桌面应用，以 SOLID 原则和 UML 指导面向对象设计。",
+    desc: "把 Clue 推理桌游做成了 Java 桌面游戏，可以和电脑对手玩。",
+    overview: "这个项目除了做界面和电脑对手，我还用 JUnit 测了游戏规则。改动游戏逻辑后，可以先跑一遍测试，看看有没有破坏原来的行为。",
     details: [
       "按照 SOLID 原则组织代码，并用 UML 描述应用架构。",
       "用 Java AWT/Swing 构建界面，显示游戏状态并接收操作。",

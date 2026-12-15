@@ -55,7 +55,7 @@ export default function Navbar({ locale, path }: { locale: Locale; path: string 
               scrolled ? "text-sky-700" : "text-cyan-300"
             }`}
           >
-            Yonghao Li
+            {copy(locale, "Yonghao Li", "李用昊")}
           </Link>
 
           <nav aria-label={copy(locale, "Main navigation", "主导航")} className="ml-auto hidden items-center gap-1 md:flex">

@@ -5,7 +5,7 @@ export default function ExperiencePage({ locale }: { locale: Locale }) {
   return (
     <PageShell locale={locale} path="/experience"
       title={copy(locale, "Work Experience", "工作经历")}
-      intro={copy(locale, "At Handshake AI, I review model responses and work through errors. At Fuzhou Amigo Software, I built VR interactions, tested them on headsets, and prepared applications for delivery.", "在 Handshake AI，我评估模型输出并修正错误。在 Fuzhou Amigo Software 实习期间，我开发 VR 交互、进行头显真机测试，并准备应用交付。")}
+      intro={copy(locale, "At Handshake AI, I review model responses and work through errors. At Fuzhou Amigo Software, I built VR interactions, tested them on headsets, and prepared applications for delivery.", "我在 Handshake AI 看模型的回答哪里不对，也在福州实习时用 Unity 写过 VR 交互。")}
     >
       <div className="space-y-6">
         {/* Handshake AI */}
@@ -27,10 +27,10 @@ export default function ExperiencePage({ locale }: { locale: Locale }) {
 
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {[
-              copy(locale, "Review responses from different AI models using the criteria defined for each task.", "按照各项任务的评估标准，审核不同 AI 模型的回答。"),
-              copy(locale, "Check text and image outputs for accuracy, relevance, and whether they follow the requested instructions.", "检查文本和图像输出是否准确、相关，以及是否符合指令。"),
-              copy(locale, "Identify errors and revise responses to address them while meeting the task requirements.", "识别错误并修正回答，确保结果符合任务要求。"),
-              copy(locale, "Work with different rubrics and response formats, applying the appropriate quality standards to each evaluation.", "根据不同评分规则和输出格式，采用相应的质量标准。"),
+              copy(locale, "Review responses from different AI models using the criteria defined for each task.", "按每个任务的评分标准，检查不同模型给出的回答。"),
+              copy(locale, "Check text and image outputs for accuracy, relevance, and whether they follow the requested instructions.", "看文字和图片有没有答偏、漏掉要求，或者把事实说错。"),
+              copy(locale, "Identify errors and revise responses to address them while meeting the task requirements.", "把有问题的回答改到符合原来的要求。"),
+              copy(locale, "Work with different rubrics and response formats, applying the appropriate quality standards to each evaluation.", "遇到不同的任务，会按对应的规则和格式来评。"),
             ].map((item) => (
               <div
                 key={item}
@@ -61,10 +61,10 @@ export default function ExperiencePage({ locale }: { locale: Locale }) {
 
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {[
-              copy(locale, "Built VR applications in Unity with C# and the PICO Unity Integration SDK for PICO Neo3 headsets.", "使用 Unity、C# 和 PICO Unity Integration SDK 为 PICO Neo3 开发 VR 应用。"),
-              copy(locale, "Wrote C# scripts for real-time interactions using head tracking and controller input.", "编写 C# 脚本，通过头部追踪和手柄输入实现实时交互。"),
-              copy(locale, "Tested applications on the headsets, debugged interaction issues, and refined behavior based on usability testing.", "在头显上进行真机测试，排查交互问题，并根据可用性测试改进应用。"),
-              copy(locale, "Packaged, deployed, and validated the applications on PICO Neo3 devices for demonstration and delivery.", "将应用打包部署到 PICO Neo3，并在演示和交付前进行验证。"),
+              copy(locale, "Built VR applications in Unity with C# and the PICO Unity Integration SDK for PICO Neo3 headsets.", "用 Unity、C# 和 PICO 的 SDK 做能在 Neo3 头显上运行的 VR 应用。"),
+              copy(locale, "Wrote C# scripts for real-time interactions using head tracking and controller input.", "写 C# 脚本，让应用能跟着头部动作和手柄输入做出反应。"),
+              copy(locale, "Tested applications on the headsets, debugged interaction issues, and refined behavior based on usability testing.", "戴上头显实际跑一遍，找到不顺手的交互再回到 Unity 调整。"),
+              copy(locale, "Packaged, deployed, and validated the applications on PICO Neo3 devices for demonstration and delivery.", "打包后装到 PICO Neo3 上，演示和交付前再测一遍。"),
             ].map((item) => (
               <div
                 key={item}

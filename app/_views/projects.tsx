@@ -7,8 +7,8 @@ import { copy, localPath, type Locale } from "../locale";
 export default function ProjectsPage({ locale }: { locale: Locale }) {
   return (
     <PageShell locale={locale} path="/projects"
-      title={copy(locale, "Project Highlights", "项目作品")}
-      intro={copy(locale, "What I've built across web development, AI, and software systems.", "我在 Web 开发、AI 和软件系统方面做过的项目。")}
+      title={copy(locale, "Project Highlights", "我做过的项目")}
+      intro={copy(locale, "What I've built across web development, AI, and software systems.", "这里有我自己做的小工具，也有课程和团队项目。点进去可以看每个项目做了什么、用了哪些技术。")}
     >
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {projectsFor(locale).map((project) => (

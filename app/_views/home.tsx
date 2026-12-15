@@ -8,7 +8,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
     {
       href: "/about",
       title: copy(locale, "About", "关于我"),
-      desc: copy(locale, "A little about me and how I approach my work.", "了解我的背景和做事方式。"),
+      desc: copy(locale, "A little about me and how I approach my work.", "我平时喜欢做什么，最近在忙什么。"),
       items: [
         copy(locale, "Full-stack development, AI applications, and database systems", "全栈开发、AI 应用与数据库系统"),
         copy(locale, "Open to software engineering roles, including work on AI applications", "正在寻找软件工程机会，也关注 AI 应用开发"),
@@ -17,7 +17,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
     {
       href: "/education",
       title: copy(locale, "Education", "教育背景"),
-      desc: copy(locale, "Computer science at Brown and Colorado School of Mines.", "在布朗大学和科罗拉多矿业大学学习计算机科学。"),
+      desc: copy(locale, "Computer science at Brown and Colorado School of Mines.", "我本科和硕士读的都是计算机科学。"),
       items: [
         copy(locale, "Brown University — M.S. in Computer Science, GPA 4.00", "布朗大学｜计算机科学硕士，GPA 4.00"),
         copy(locale, "Colorado School of Mines — B.S. in Computer Science, GPA 3.88", "科罗拉多矿业大学｜计算机科学学士，GPA 3.88"),
@@ -26,16 +26,16 @@ export default function HomePage({ locale }: { locale: Locale }) {
     {
       href: "/projects",
       title: copy(locale, "Projects", "项目"),
-      desc: copy(locale, "From web interfaces to database internals.", "从网页界面到数据库底层实现。"),
+      desc: copy(locale, "From web interfaces to database internals.", "这里放了我做过的一些项目。"),
       items: [
         copy(locale, "Disk-oriented database with B+Tree indexes, transactions, and crash recovery", "面向磁盘的数据库：B+ 树索引、事务与崩溃恢复"),
-        copy(locale, "Web applications built with React, Python APIs, and MongoDB", "使用 React、Python API 和 MongoDB 构建的 Web 应用"),
+        copy(locale, "Web applications built with React, Python APIs, and MongoDB", "两个 Web 项目：AI 新闻简报和餐厅菜单收藏"),
       ],
     },
     {
       href: "/experience",
       title: copy(locale, "Experience", "工作经历"),
-      desc: copy(locale, "AI evaluation and VR software development.", "AI 评估与 VR 软件开发。"),
+      desc: copy(locale, "AI evaluation and VR software development.", "我做过 AI 输出评估，也做过 VR 开发。"),
       items: [
         copy(locale, "Handshake AI: reviewing text and image outputs against task-specific criteria", "Handshake AI：按任务标准评估文本与图像输出"),
         copy(locale, "Fuzhou Amigo Software: building and testing Unity/C# applications on PICO Neo3", "Fuzhou Amigo Software：在 PICO Neo3 上开发并测试 Unity/C# 应用"),
@@ -49,12 +49,12 @@ export default function HomePage({ locale }: { locale: Locale }) {
       <section className="mx-auto max-w-6xl px-6 pb-14 pt-20 lg:pt-28">
         <div>
           <h1 className="max-w-4xl font-serif text-6xl font-semibold tracking-tight md:text-7xl">
-            Yonghao Li
+            {copy(locale, "Yonghao Li", "李用昊")}
           </h1>
 
           <div className="mt-6 grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
             <p className="max-w-3xl text-[1.05rem] leading-8 text-slate-600 md:text-xl">
-              {copy(locale, "I’m Yonghao, a software developer with a master’s in computer science from Brown. I enjoy taking an idea far enough that someone can actually use it, then working through the details that make it work well. These days, I’m building with AI and looking for my next software engineering role.", "我是 Yonghao，毕业于布朗大学计算机科学硕士项目。我喜欢把想法做成别人能真正用起来的软件，再把细节打磨好。最近在做 AI 应用，也在寻找下一份软件工程工作。")}
+              {copy(locale, "I’m Yonghao, a software developer with a master’s in computer science from Brown. I enjoy taking an idea far enough that someone can actually use it, then working through the details that make it work well. These days, I’m building with AI and looking for my next software engineering role.", "你好，我是李用昊，布朗大学计算机科学硕士毕业。我喜欢从一个自己想用的功能开始，先把它做出来，再慢慢改。最近在做一个按主题整理新闻的 AI 简报工具，也在找软件开发的工作。")}
             </p>
 
             <div className="flex flex-wrap gap-3 lg:justify-end">
