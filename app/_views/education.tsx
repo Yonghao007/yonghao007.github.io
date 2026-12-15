@@ -5,7 +5,7 @@ export default function EducationPage({ locale }: { locale: Locale }) {
   return (
     <PageShell locale={locale} path="/education"
       title={copy(locale, "Academic Background", "教育背景")}
-      intro={copy(locale, "At Mines, I built a foundation in how computers and software work. At Brown, I went deeper into data, machine learning, and the decisions behind reliable systems.", "本科阶段，我打下了计算机系统与软件开发的基础。硕士阶段，我进一步学习了数据、机器学习，以及如何设计可靠的系统。")}
+      intro={copy(locale, "At Mines, I built a foundation in how computers and software work. At Brown, I went deeper into data, machine learning, and the decisions behind reliable systems.", "本科时我学了算法和操作系统，读硕士后花了更多时间在数据库、机器学习和数据分析上。")}
     >
       <div className="relative ml-4 border-l border-sky-200 pl-8">
         <div className="relative mb-14">
@@ -19,7 +19,7 @@ export default function EducationPage({ locale }: { locale: Locale }) {
                 {copy(locale, "Master of Science in Computer Science", "计算机科学硕士")}
               </h3>
               <p className="mt-3 text-base text-slate-700">
-                {copy(locale, "Deepened my understanding of how databases organize data, process queries, and maintain consistency under concurrent access and failures. Machine learning and data science coursework taught me to reason about model selection, evaluate results, and examine the assumptions behind an analysis. Across these subjects, I learned to weigh efficiency, correctness, and the limits of a given approach.", "深入学习数据库如何组织数据、处理查询，并在并发访问或故障时保持一致性。机器学习和数据科学课程让我学会选择模型、评估结果，并检验分析背后的假设。我也学会了在效率、正确性和方法本身的局限之间做取舍。")}
+                {copy(locale, "Deepened my understanding of how databases organize data, process queries, and maintain consistency under concurrent access and failures. Machine learning and data science coursework taught me to reason about model selection, evaluate results, and examine the assumptions behind an analysis. Across these subjects, I learned to weigh efficiency, correctness, and the limits of a given approach.", "在布朗，我学了数据库怎么存数据、怎么查数据，以及多个事务同时运行或遇到故障时怎么保证结果正确。机器学习和数据科学课里，我练习了怎么选模型、验证结果，再回过头看一开始的假设有没有问题。")}
               </p>
             </div>
 
@@ -44,7 +44,7 @@ export default function EducationPage({ locale }: { locale: Locale }) {
                 {copy(locale, "Bachelor of Science in Computer Science", "计算机科学学士")}
               </h3>
               <p className="mt-3 text-base text-slate-700">
-                {copy(locale, "Built a foundation in algorithms, data structures, operating systems, and software design. Learned to break problems into smaller parts, analyze computational costs, and organize code so it can be tested and changed. Linux and embedded systems coursework helped me understand how software interacts with hardware and works within resource constraints.", "打下了算法、数据结构、操作系统和软件设计的基础。我学会拆解问题、分析计算开销，并写出便于测试和修改的代码。Linux 和嵌入式系统课程也让我理解了软件如何与硬件交互，并在资源受限的条件下运行。")}
+                {copy(locale, "Built a foundation in algorithms, data structures, operating systems, and software design. Learned to break problems into smaller parts, analyze computational costs, and organize code so it can be tested and changed. Linux and embedded systems coursework helped me understand how software interacts with hardware and works within resource constraints.", "本科主要学了数据结构、算法、操作系统和软件设计。做作业时，我会先把问题拆小，再考虑用哪种数据结构、怎么测。Linux 和嵌入式系统课也让我接触到软件怎么跟硬件打交道。")}
               </p>
             </div>
 

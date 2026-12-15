@@ -60,7 +60,7 @@ export default function Footer({ locale }: { locale: Locale }) {
               {copy(locale, "Connect", "联系我")}
             </p>
             <h2 className="mt-2 font-serif text-2xl italic font-medium tracking-[0.08em] text-slate-700">
-              Yonghao Li
+              {copy(locale, "Yonghao Li", "李用昊")}
             </h2>
           </div>
 
@@ -82,10 +82,10 @@ export default function Footer({ locale }: { locale: Locale }) {
 
         <div className="mt-12 flex justify-center border-t border-sky-100/80 pt-6 text-sm text-slate-500">
           <div className="flex flex-col items-center justify-center gap-2 text-center md:flex-row md:gap-4">
-            <p className="font-medium text-slate-600">© 2026 Yonghao Li</p>
+            <p className="font-medium text-slate-600">© 2026 {copy(locale, "Yonghao Li", "李用昊")}</p>
             <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/50 bg-white/75 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700 shadow-sm backdrop-blur">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              {copy(locale, "Open to Opportunities", "欢迎联系工作机会")}
+              {copy(locale, "Open to Opportunities", "有合适的岗位，欢迎联系我")}
             </span>
           </div>
         </div>
