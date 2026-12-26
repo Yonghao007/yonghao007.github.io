@@ -36,7 +36,7 @@ export default function ExperiencePage({ locale }: { locale: Locale }) {
             {t("Fuzhou, China", "中国福州")}
           </div>
           <div>
-            <h2>Fuzhou Amigo Software</h2>
+            <h2>{t("Fuzhou Amigo Software", "福州木头软件")}</h2>
             <h3>{t("Software Developer Intern", "软件开发实习生")}</h3>
             <p>
               {t(

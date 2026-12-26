@@ -6,7 +6,7 @@ export function notesFor(locale: Locale) {
     {
       key: "brief",
       slug: "ai-topic-daily-brief-system",
-      title: "Briefly",
+      title: t("Briefly", "每日简报"),
       tech: "Next.js · FastAPI · PostgreSQL",
       subject: t("Full-stack development", "全栈开发"),
       line: t(
@@ -16,7 +16,7 @@ export function notesFor(locale: Locale) {
       question: t("Why search for the same topics every day?", "为什么每天都要重复搜索同样的话题？"),
       answer: t(
         "Keeping up with the topics I care about often means visiting multiple websites, repeating the same searches, and sorting through articles. I built Briefly to simplify that routine. Users choose the topics they follow, and the system gathers recent information and organizes it into a concise daily brief.",
-        "每天想了解自己关注的领域，往往需要打开多个网站，重复搜索相同的关键词，再从大量信息中筛选值得阅读的内容。我开发 Briefly，就是想把这个过程简化。用户只需要设置自己关注的主题，系统就会集中整理近期的相关信息，生成一份简洁的每日简报。",
+        "每天想了解自己关注的领域，往往需要打开多个网站，重复搜索相同的关键词，再从大量信息中筛选值得阅读的内容。我开发「每日简报」，就是想把这个过程简化。用户只需要设置自己关注的主题，系统就会集中整理近期的相关信息，生成一份简洁的每日简报。",
       ),
       tradeoff: t(
         "If I want to revisit a story about a rocket launch, I can open the original article from that day’s brief. The link stays in my archive even after I stop following spaceflight.",

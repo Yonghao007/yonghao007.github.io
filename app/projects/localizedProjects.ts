@@ -7,9 +7,9 @@ type ProjectCopy = Pick<Project, "title" | "desc" | "overview" | "details"> &
 
 const chinese: Record<string, ProjectCopy> = {
   "ai-topic-daily-brief-system": {
-    title: "Briefly · AI 新闻简报",
+    title: "每日简报",
     desc: "选几个想关注的话题，每天看一份简报。哪条新闻想多了解一点，就从摘要点进原文。",
-    overview: "我给自己做了 Briefly，方便跟进感兴趣的话题。想看的时候可以手动生成一份简报，也可以设成每天固定时间生成。就算后来删掉了某个话题，之前的简报和原文链接也还在。",
+    overview: "我给自己做了「每日简报」，方便跟进感兴趣的话题。想看的时候可以手动生成一份简报，也可以设成每天固定时间生成。就算后来删掉了某个话题，之前的简报和原文链接也还在。",
     details: [
       "用 Next.js 做页面，用 FastAPI 写接口，可以编辑话题、暂停关注，也可以翻看历史简报。",
       "先按时间和关键词筛选新闻，去掉重复内容。保存简报前，再检查每条引用能不能对应到这次选出的文章。",
