@@ -4,7 +4,15 @@ import { copy, type Locale } from "../locale";
 export default function ExperiencePage({ locale }: { locale: Locale }) {
   const t = (en: string, zh: string) => copy(locale, en, zh);
   return (
-    <PageShell locale={locale} path="/experience" title={t("Work experience", "工作经历")}>
+    <PageShell
+      locale={locale}
+      path="/experience"
+      title={t("Work experience", "工作经历")}
+      intro={t(
+        "I built and tested VR apps in Unity during my internship, and I now evaluate AI-generated text and images.",
+        "实习时我用 Unity 开发和测试 VR 应用，现在我负责评估 AI 生成的文字和图片。",
+      )}
+    >
       <div className="timeline reading">
         <article>
           <div>
