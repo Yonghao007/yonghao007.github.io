@@ -10,8 +10,8 @@ export default function EducationPage({ locale }: { locale: Locale }) {
       path="/education"
       title={t("Academic Background", "教育背景")}
       intro={t(
-        "At Colorado School of Mines, I studied algorithms and operating systems. At Brown, I spent more time on databases, machine learning, and data analysis.",
-        "本科时我学了算法和操作系统，读硕士后花了更多时间在数据库、机器学习和数据分析上。",
+        "At Colorado School of Mines, I studied algorithms, operating systems, and software development. At Brown, I spent more time on databases, machine learning, and data analysis.",
+        "本科时我学了算法、操作系统和软件开发，读硕士后花了更多时间在数据库、机器学习和数据分析上。",
       )}
     >
       <div className="timeline reading">
@@ -47,8 +47,8 @@ export default function EducationPage({ locale }: { locale: Locale }) {
             <h3>{t("Bachelor of Science in Computer Science", "计算机科学学士")} · GPA 3.88</h3>
             <p>
               {t(
-                "I studied algorithms, data structures, operating systems, and software design. In software development projects, I learned to break problems into smaller parts, compare the cost of different approaches, and organize code so I could test and change it. Working with Linux and embedded systems showed me how software interacts with hardware when memory and processing power are limited.",
-                "本科主要学了数据结构、算法、操作系统和软件设计。做软件开发项目时，我会先把问题拆小，再考虑用哪种数据结构、怎么测试。Linux 和嵌入式系统课也让我接触到软件怎么跟硬件打交道。",
+                "I studied algorithms, data structures, operating systems, and software design. I learned to break problems into smaller parts, compare the cost of different approaches, and organize code so I could test and change it. Working with Linux and embedded systems showed me how software interacts with hardware when memory and processing power are limited.",
+                "本科主要学了数据结构、算法、操作系统和软件设计。做作业时，我会先把问题拆小，再考虑用哪种数据结构、怎么测。Linux 和嵌入式系统课也让我接触到软件怎么跟硬件打交道。",
               )}
             </p>
             <p>{t("Dean’s List · Mines PTK Scholarship", "院长荣誉名单 · Mines PTK 奖学金")}</p>
