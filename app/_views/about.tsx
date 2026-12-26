@@ -50,17 +50,23 @@ export default function AboutPage({ locale }: { locale: Locale }) {
           </section>
         </aside>
         <article className="reading">
-          <h2>{t("A little about me", "我做过什么")}</h2>
+          <h2>{t("A little about me", "聊聊我自己")}</h2>
           <p>
             {t(
-              "I studied computer science at Colorado School of Mines and went on to earn my master’s at Brown. I’ve enjoyed moving between different kinds of software. In a web app, I want the next step to be clear to the person using it. In a database, I want the data to stay consistent when several transactions run at once. During my VR internship, I’d try out the interactions I built in Unity on a PICO headset to see how they felt with a controller.",
-              "我本科在科罗拉多矿业大学读计算机科学，后来到布朗大学读硕士。读书时我做过 Web 应用，也写过数据库的存储和索引。实习做 VR 的时候，我会把 Unity 里的交互放到 PICO 头显上试一遍，看看用手柄操作时顺不顺手。",
+              "I studied computer science at Colorado School of Mines and earned my master’s at Brown. During my VR internship, I’d make a change in Unity, put on the headset, and pick up the controller. Sometimes one awkward movement was enough to send me straight back to the editor.",
+              "我本科在科罗拉多矿业大学学计算机，后来去布朗大学读了硕士。我平时喜欢给自己做些小工具，有时候纯粹是因为嫌麻烦。",
             )}
           </p>
           <p>
             {t(
-              "On a team project, I worked on document summarization, retrieval, and task automation. At Handshake AI, I check model responses for factual errors and missed instructions. One question I keep coming back to is whether I can trace an answer to its source. In Briefly, my news digest app, I check that each citation points to an article in the current batch before saving the brief.",
-              "我之前在一个团队项目里做过文档摘要，也参与了任务自动化和检索工具的集成。在 Handshake AI 做评估时，我会看模型有没有答偏、漏掉要求，或者把事实说错。做新闻简报工具 Briefly 时，我也加了一步检查，保存前先确认每条引用都能对应到这次选出的文章。",
+              "I built Briefly because I was tired of running the same searches across a handful of news sites every day. I wanted one page I could skim, with a link to the original story whenever something caught my eye.",
+              "Briefly 就是这么来的。以前我每天都要打开好几个网站，挨个儿搜那几个关键词。我就想知道，跟昨天比，今天又有什么新消息？能在一页里看完，碰上感兴趣的再点进去读原文，就够了。",
+            )}
+          </p>
+          <p>
+            {t(
+              "I also love the night sky. That’s how three of my projects ended up with their own orbits around the planet on the home page.",
+              "至于首页为什么有颗星球？因为我挺喜欢星空的。既然是自己的网站，那就给这三个项目各安排一条轨道吧。",
             )}
           </p>
           <h2>{t("Tools I’ve used", "我用过的技术")}</h2>
