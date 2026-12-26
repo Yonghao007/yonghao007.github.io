@@ -1,20 +1,21 @@
 import type { Locale } from "../locale";
 import { projects, type Project } from "./projectData";
 
-type ProjectCopy = Pick<Project, "title" | "tag" | "desc" | "overview" | "details" | "highlights">;
+// Keep shared technology names in projectData unless they need translation.
+type ProjectCopy = Pick<Project, "title" | "desc" | "overview" | "details"> &
+  Partial<Pick<Project, "tag" | "highlights">>;
 
 const chinese: Record<string, ProjectCopy> = {
   "ai-topic-daily-brief-system": {
-    title: "AI 主题新闻简报系统",
-    tag: "Next.js · FastAPI · PostgreSQL",
-    desc: "我想做一个工具，把自己关心的新闻放到一份简报里。目前先做完了主题管理。",
-    overview: "我想先让用户选自己关心的主题，再把相关新闻整理成一份带原文链接的简报。现在 Next.js 首页已经能检查后端是否连通，主题也能通过 FastAPI 存到 PostgreSQL。找新闻、生成简报和定时发送还没做。",
+    title: "Briefly · AI 新闻简报",
+    desc: "选几个想关注的话题，每天看一份简报。哪条新闻想多了解一点，就从摘要点进原文。",
+    overview: "我给自己做了 Briefly，方便跟进感兴趣的话题。想看的时候可以手动生成一份简报，也可以设成每天固定时间生成。就算后来删掉了某个话题，之前的简报和原文链接也还在。",
     details: [
-      "使用 FastAPI 实现主题的创建、列表、详情和删除接口。",
-      "用 SQLAlchemy 和 Alembic 管理数据模型和迁移。像 AI 和 ai 这样的主题按重复处理。",
-      "下一步想先做手动生成简报，把每条新闻的原文链接一起放进去。",
+      "用 Next.js 做页面，用 FastAPI 写接口，可以编辑话题、暂停关注，也可以翻看历史简报。",
+      "先按时间和关键词筛选新闻，去掉重复内容。保存简报前，再检查每条引用能不能对应到这次选出的文章。",
+      "把任务和简报存到 PostgreSQL。后台程序按用户设置的时区定时生成简报，遇到临时故障会自动重试。",
+      "本地演示用的是模拟新闻，摘要按预设规则生成。RSS 和语言模型接口用模拟响应做了测试。",
     ],
-    highlights: ["Next.js", "React", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "REST API"],
   },
   "concurrent-database-engine": {
     title: "数据库系统实现",

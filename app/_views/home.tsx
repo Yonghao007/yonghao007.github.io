@@ -29,7 +29,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
       desc: copy(locale, "From web interfaces to database internals.", "这里放了我做过的一些项目。"),
       items: [
         copy(locale, "Disk-oriented database with B+Tree indexes, transactions, and crash recovery", "面向磁盘的数据库：B+ 树索引、事务与崩溃恢复"),
-        copy(locale, "Web applications built with React, Python APIs, and MongoDB", "两个 Web 项目：AI 新闻简报和餐厅菜单收藏"),
+        copy(locale, "Briefly, a daily news digest, and a restaurant menu collection app", "两个 Web 项目：Briefly 新闻简报和餐厅菜单收藏"),
       ],
     },
     {
@@ -54,7 +54,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
 
           <div className="mt-6 grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
             <p className="max-w-3xl text-[1.05rem] leading-8 text-slate-600 md:text-xl">
-              {copy(locale, "I’m Yonghao, a software developer with a master’s in computer science from Brown. I enjoy taking an idea far enough that someone can actually use it, then working through the details that make it work well. These days, I’m building with AI and looking for my next software engineering role.", "你好，我是李用昊，布朗大学计算机科学硕士毕业。我喜欢从一个自己想用的功能开始，先把它做出来，再慢慢改。最近在做一个按主题整理新闻的 AI 简报工具，也在找软件开发的工作。")}
+              {copy(locale, "I’m Yonghao, a software developer with a master’s in computer science from Brown. I like building tools I’d use myself. I built Briefly to catch up on the news I care about and go straight to the original articles. I’m looking for my next software engineering role.", "你好，我是李用昊，布朗大学计算机科学硕士毕业。我喜欢从一个自己想用的功能开始，先把它做出来，再慢慢改。最近我做了 Briefly，把自己关心的新闻按话题整理成简报。我也在找软件开发的工作。")}
             </p>
 
             <div className="flex flex-wrap gap-3 lg:justify-end">
