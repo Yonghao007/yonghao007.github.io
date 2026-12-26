@@ -50,23 +50,29 @@ export default function AboutPage({ locale }: { locale: Locale }) {
           </section>
         </aside>
         <article className="reading">
-          <h2>{t("A little about me", "聊聊我自己")}</h2>
+          <h2>{t("A little about me", "关于我")}</h2>
           <p>
             {t(
-              "I studied computer science at Colorado School of Mines and earned my master’s at Brown. During my VR internship, I’d make a change in Unity, put on the headset, and pick up the controller. Sometimes one awkward movement was enough to send me straight back to the editor.",
-              "我本科在科罗拉多矿业大学学计算机，后来去布朗大学读了硕士。我平时喜欢给自己做些小工具，有时候纯粹是因为嫌麻烦。",
+              "I earned my bachelor’s degree at Colorado School of Mines and my master’s at Brown University, both in computer science.",
+              "我本科就读于科罗拉多矿业大学，之后在布朗大学完成了计算机科学硕士学位。",
             )}
           </p>
           <p>
             {t(
-              "I built Briefly because I was tired of running the same searches across a handful of news sites every day. I wanted one page I could skim, with a link to the original story whenever something caught my eye.",
-              "Briefly 就是这么来的。以前我每天都要打开好几个网站，挨个儿搜那几个关键词。我就想知道，跟昨天比，今天又有什么新消息？能在一页里看完，碰上感兴趣的再点进去读原文，就够了。",
+              "I like building software that’s useful and fun to use. When I’m using an app, I often catch myself wondering, “Could I do this in one step?” Sometimes that question turns into a project of my own. I love seeing a vague idea take shape, one small change at a time, until I have something I can actually use.",
+              "我一直很喜欢开发一些实用又有意思的软件。平时在使用各种网站和应用时，我经常会想，如果这里多一个功能，或者换一种实现方式，使用起来会不会更方便？有时候，一个很小的想法就能让我产生自己动手做一个应用的兴趣。我也很享受把一个最初只有模糊概念的想法，一点点变成真正可以使用的产品的过程。",
             )}
           </p>
           <p>
             {t(
-              "I also love the night sky. That’s how three of my projects ended up with their own orbits around the planet on the home page.",
-              "至于首页为什么有颗星球？因为我挺喜欢星空的。既然是自己的网站，那就给这三个项目各安排一条轨道吧。",
+              "I’ve built web apps, worked on database systems and AI tools, and helped develop VR applications during an internship. Testing my code with a headset and controller gave me a new appreciation for how much a small change can affect the way software feels to use.",
+              "从 Web 应用、数据库系统到 AI 应用，我尝试过不同方向的项目，也曾在实习期间参与 VR 应用的开发。这些经历让我有机会接触不同的技术，也让我对软件开发有了更多自己的理解。",
+            )}
+          </p>
+          <p>
+            {t(
+              "Lately, I’ve been exploring where AI can help with everyday tasks. I’m especially interested in features that take the busywork out of a routine and make it a little more enjoyable.",
+              "最近我对 AI 在日常生活中的实际应用尤其感兴趣。我希望能把 AI 融入自己开发的软件中，让一些原本繁琐的事情变得简单，也给日常生活带来一些新的乐趣。",
             )}
           </p>
           <h2>{t("Tools I’ve used", "我用过的技术")}</h2>
