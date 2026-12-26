@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Navbar from "./navbar";
 import Footer from "./footer";
-import type { Locale } from "../locale";
+import { type Locale } from "../locale";
 
 export default function PageShell({
   locale,
@@ -9,37 +9,29 @@ export default function PageShell({
   title,
   intro,
   children,
+  eyebrow,
 }: {
   locale: Locale;
   path: string;
   title: string;
   intro?: string;
   children: ReactNode;
+  eyebrow?: ReactNode;
 }) {
   return (
-    <main className="min-h-screen text-slate-900">
-      <div className="fixed inset-0 -z-10 overflow-hidden">
-        <div className="absolute left-[-8rem] top-16 h-64 w-64 rounded-full bg-sky-300/25 blur-3xl" />
-        <div className="absolute right-[-6rem] top-28 h-72 w-72 rounded-full bg-blue-300/20 blur-3xl" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(14,165,233,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(14,165,233,0.08)_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(circle_at_center,black,transparent_85%)]" />
+    <>
+      <div className="night inner-heading">
+        <Navbar locale={locale} path={path} />
+        <div className="wrap banner" id="content">
+          {eyebrow && <div className="eyebrow">{eyebrow}</div>}
+          <h1>{title}</h1>
+          {intro && <p>{intro}</p>}
+        </div>
       </div>
-
-      <Navbar locale={locale} path={path} />
-
-      <section className="mx-auto max-w-6xl px-6 py-16 md:py-20">
-        <h1 className="text-4xl font-bold tracking-tight text-sky-600 md:text-6xl">
-          {title}
-        </h1>
-        {intro ? (
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">
-            {intro}
-          </p>
-        ) : null}
-
-        <div className="mt-10">{children}</div>
-      </section>
-
+      <main className="sky-content">
+        <div className="wrap inside">{children}</div>
+      </main>
       <Footer locale={locale} />
-    </main>
+    </>
   );
 }

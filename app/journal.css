@@ -1,0 +1,160 @@
+.journal {
+  padding-block: clamp(4.5rem, 8.6vw, 8.75rem);
+}
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.15rem;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 1.8rem;
+}
+.section-heading h2 {
+  font: 700 clamp(3rem, 5.9vw, 5.65rem) / 1.08 var(--sans);
+  letter-spacing: -0.065em;
+}
+.section-heading h2 em {
+  font-style: normal;
+  color: var(--accent);
+}
+.journal-body {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  gap: clamp(2.35rem, 5vw, 6rem);
+  align-items: start;
+  padding-top: 3rem;
+}
+.note-figure {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--accent);
+  overflow: visible;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--primary) 38%, transparent),
+    transparent 100%
+  );
+}
+.journal-body .note-figure {
+  position: relative;
+  filter: drop-shadow(0 0 1.3rem color-mix(in srgb, var(--primary) 34%, transparent));
+}
+#notes {
+  background-image: radial-gradient(
+    ellipse 44% 53% at 23% 54%,
+    color-mix(in srgb, var(--primary) 22%, transparent),
+    transparent
+  );
+}
+.entries h3 button[aria-expanded="true"] i {
+  color: var(--accent);
+}
+.entries article {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 1.8rem;
+}
+.entries article + article {
+  padding-top: 1.8rem;
+}
+.entries h3 button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font: 400 clamp(1.6rem, 2.48vw, 2.6rem) / 1.25 var(--sans);
+  letter-spacing: -0.04em;
+}
+.entries h3 button:hover {
+  color: var(--accent);
+}
+.entries h3 button small,
+.eyebrow,
+.kicker {
+  display: block;
+  font: 400 0.83rem/1.55 var(--mono);
+  text-transform: uppercase;
+  color: var(--accent);
+  letter-spacing: 0.085em;
+  margin-bottom: 0.65rem;
+}
+.entries h3 i {
+  display: block;
+  position: relative;
+  min-width: 1.26rem;
+  height: 1.26rem;
+}
+.entries h3 i:before,
+.entries h3 i:after {
+  background: currentColor;
+  content: "";
+  height: 1.5px;
+  position: absolute;
+  inset: 50% 0 auto;
+  transition: transform 0.22s;
+}
+.entries h3 [aria-expanded="false"] i:after {
+  transform: rotate(90deg);
+}
+.entries p,
+.reading p,
+.reading li {
+  max-width: 65ch;
+  font-size: clamp(1.0625rem, 1.34vw, 1.2rem);
+  line-height: 1.75;
+  color: var(--body);
+}
+.entries p {
+  margin: 0.9rem auto 0.72rem 0;
+}
+:lang(zh) .section-heading h2,
+:lang(zh) .entries h3 button {
+  letter-spacing: 0.015em;
+}
+:lang(zh) .entries h3 button {
+  line-height: 1.5;
+}
+:lang(zh) :is(.entries p, .reading p, .reading li) {
+  line-height: 1.95;
+}
+:lang(zh) :is(.entries h3 button small, .kicker, .eyebrow) {
+  font-size: 0.94rem;
+  letter-spacing: 0.06em;
+}
+@media (max-width: 750px) {
+  .journal {
+    padding-block: 3.1rem 3.8rem;
+  }
+  .section-heading {
+    gap: 0.7rem 1rem;
+    padding-bottom: 1rem;
+    align-items: center;
+  }
+  .section-heading h2 {
+    font-size: clamp(2.45rem, 8vw, 3.5rem);
+  }
+  .journal-body {
+    grid-template-columns: 1fr;
+    gap: 1.9rem;
+    padding-top: 1.6rem;
+  }
+  .journal-body .note-figure {
+    max-width: min(79%, 18.5rem);
+    justify-self: center;
+  }
+  #notes {
+    background-image: radial-gradient(
+      ellipse 70% 23rem at 50% 19rem,
+      color-mix(in srgb, var(--primary) 21%, transparent),
+      transparent
+    );
+  }
+  .entries h3 button {
+    font-size: 1.58rem;
+  }
+  .entries p {
+    font-size: 1rem;
+  }
+}

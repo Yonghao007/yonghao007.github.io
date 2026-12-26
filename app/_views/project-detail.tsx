@@ -1,60 +1,59 @@
-import ProjectLinks from "../projects/ProjectLinks";
+import NoteFigure from "../components/note-figure";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageShell from "../components/pageshell";
+import Example from "../components/example";
+import ProjectLinks from "../projects/ProjectLinks";
 import { projectsFor } from "../projects/localizedProjects";
+import { notesFor } from "../projects/notes";
 import { copy, localPath, type Locale } from "../locale";
 
 export default function ProjectDetail({ locale, slug }: { locale: Locale; slug: string }) {
+  const t = (en: string, zh: string) => copy(locale, en, zh);
   const project = projectsFor(locale).find((item) => item.slug === slug);
-
-  if (!project) {
-    notFound();
-  }
-
+  if (!project) notFound();
+  const note = notesFor(locale).find((item) => item.slug === slug);
+  const index = localPath(locale, "/projects");
   return (
-    <PageShell locale={locale} path={`/projects/${slug}`} title={project.title} intro={project.overview}>
-      <div className="max-w-4xl">
-        <Link
-          href={localPath(locale, "/projects")}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-sky-700 transition-colors hover:text-sky-500"
-        >
-          <span aria-hidden="true">←</span>
-          {copy(locale, "Back to projects", "返回项目列表")}
-        </Link>
-
-        <div className="mt-10 grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
-          <section className="border-t border-sky-100/80 pt-8">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-sky-600">
-              {copy(locale, "Project Details", "项目详情")}
-            </p>
-            <ul className="mt-6 space-y-5 text-base leading-8 text-slate-600">
-              {project.details.map((detail) => (
-                <li key={detail} className="flex gap-3">
-                  <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" />
-                  <span>{detail}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <aside className="h-fit rounded-[1.75rem] border border-sky-200/70 bg-white/75 p-6 shadow-lg shadow-sky-100">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-sky-600">
-              {copy(locale, "Technologies", "技术栈")}
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {project.highlights.map((highlight) => (
-                <span
-                  key={highlight}
-                  className="rounded-full border border-sky-200 bg-sky-50 px-3 py-1.5 text-sm font-medium text-sky-700"
-                >
-                  {highlight}
-                </span>
-              ))}
-            </div>
-            <ProjectLinks project={project} variant="buttons" locale={locale} />
-          </aside>
-        </div>
+    <PageShell
+      locale={locale}
+      path={"/projects/" + slug}
+      title={project.title}
+      intro={note ? note.tech : project.tag}
+      eyebrow={<Link href={index}>{t("All projects", "全部项目")}</Link>}
+    >
+      <div className={note ? "story scene-" + note.key : "story"}>
+        <aside>
+          {note && <NoteFigure note={note} />}
+          <h2 className="kicker">{t("Tools & techniques", "技术与方法")}</h2>
+          <p>{project.highlights.join(" · ")}</p>
+          <ProjectLinks project={project} locale={locale} />
+        </aside>
+        <article className="reading">
+          {note ? (
+            <>
+              <span className="kicker">{t("Engineering notes", "工程手记")}</span>
+              <h2>{note.question}</h2>
+              <p>{note.answer}</p>
+              <p>{note.tradeoff}</p>
+              <Example name={note.key} locale={locale} />
+            </>
+          ) : (
+            <>
+              <h2>{t("About the project", "项目介绍")}</h2>
+              <p>{project.overview}</p>
+            </>
+          )}
+          <h2>{t("What I built", "我的工作")}</h2>
+          <ul>
+            {project.details.map((detail) => (
+              <li key={detail}>{detail}</li>
+            ))}
+          </ul>
+          <Link className="line-link" href={index}>
+            {t("Browse all projects", "浏览全部项目")}
+          </Link>
+        </article>
       </div>
     </PageShell>
   );
