@@ -4,7 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import NoteFigure from "../components/note-figure";
 import Planet, { Orbits, projectPosition } from "../components/planet";
-import { Icon, github } from "../components/brand";
+import { Icon, github, linkedin } from "../components/brand";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import { copy, localPath, type Locale } from "../locale";
@@ -79,6 +79,10 @@ export default function HomePage({ locale }: { locale: Locale }) {
                 <a href={github}>
                   <Icon name="github" />
                   GitHub
+                </a>
+                <a href={linkedin}>
+                  <Icon name="linkedin" />
+                  LinkedIn
                 </a>
               </div>
             </div>
