@@ -1,4 +1,3 @@
-"use client";
 import PageShell from "../components/pageshell";
 import { copy, type Locale } from "../locale";
 import { email, phone, linkedin, Icon } from "../components/brand";
@@ -8,10 +7,17 @@ export default function Resume({ locale }: { locale: Locale }) {
   return (
     <PageShell locale={locale} path="/resume" title={t("Résumé", "简历")}>
       <article className="resume">
-        <button className="pill bright" onClick={() => window.print()}>
+        <a
+          className="pill bright resume-pdf"
+          href={t("/resumes/Yonghao-Li-Resume.pdf", "/resumes/Yonghao-Li-Resume-ZH.pdf")}
+          target="_blank"
+          rel="noopener noreferrer"
+          type="application/pdf"
+          aria-label={t("Print or save PDF (opens in a new tab)", "打印或另存为 PDF（在新标签页打开）")}
+        >
           <Icon name="resume" />
           {t("Print or save PDF", "打印或另存为 PDF")}
-        </button>
+        </a>
         <h2>{t("Yonghao Li", "李用昊")}</h2>
         <p>
           {t(

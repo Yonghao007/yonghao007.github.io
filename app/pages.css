@@ -234,7 +234,7 @@
   max-width: 54rem;
   margin: auto;
 }
-.resume button {
+.resume-pdf {
   float: right;
 }
 .resume h2 {
@@ -374,7 +374,7 @@
   .experiment dd {
     text-align: right;
   }
-  .resume button {
+  .resume-pdf {
     float: none;
     margin-bottom: 2rem;
   }
@@ -388,7 +388,7 @@
     background: white;
     font-size: 10pt;
   }
-  body:has(.resume) :is(.inner-heading, footer, button) {
+  body:has(.resume) :is(.inner-heading, footer, button, .resume-pdf) {
     display: none;
   }
   .sky-content:has(.resume)::before {
